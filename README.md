@@ -153,7 +153,8 @@ Bearings/
 │   │                          deploy process, configuration, architecture
 │   ├── project-a@prod.md   ← one note for each deployment
 │   ├── changelog.md        ← code changes, from Git
-│   └── archive.md          ← old facts, ops events, done items
+│   ├── archive.md          ← old facts, ops events, done items
+│   └── todo.md             ← optional: your task list (you write it, not Bearings)
 └── linux-laptop/
     └── linux-laptop.md ← a machine note
 ```
@@ -167,6 +168,37 @@ Bearings/
 - **Group:** You can put related projects one level down under a parent project, for example `my-app/api/api.md`. Bearings finds them there.
 
 The notes help you find your way. They do not replace the documentation in the repository.
+
+### Optional: todo files and the Herdr app
+
+You can keep a task list for each project in the same folder as its notes: `<project>/todo.md`. The file is yours. Bearings does not create it, does not change it, and the linter ignores it, because it has no frontmatter.
+
+The file is plain Markdown with two sections of task lines:
+
+```markdown
+## Todo
+
+- [ ] Add a settings page
+- [ ] Limit local access to the app port
+
+## Done
+
+- [x] Save synced songs (done 2026-12-20 14:05)
+```
+
+Obsidian shows the lines as checkboxes. A coding agent can also read the file, take an open task, and check it when the work is done.
+
+Because each project has one folder, a terminal app can show the list of the project that you work on. I use [Herdr](https://herdr.dev) with a notes mod of my own, `project-notes` (not published yet). The mod adds a Notes panel that shows `<dir>/<project>/todo.md` for the focused terminal. The project is the name of the Git repository of the terminal's folder, so worktrees and subfolders share one list. Its settings point `dir` at the Bearings folder in the vault:
+
+```json
+{
+  "dir": "~/path/to/vault/Bearings",
+  "file": "todo.md",
+  "aliases": { "old-directory-name": "project-name" }
+}
+```
+
+The mod looks for the project folder in `dir` and one level down, so a project in a group works too. In the panel you can add a task, check it, and open it again. A checked task moves to the top of `## Done` with the date and the time.
 
 ### Repository contents
 
